@@ -1,0 +1,6 @@
+# Cerebro Document QA
+[Demo ES](https://danielconstante8-cyber.github.io/cerebro-document-qa/demo/?lang=es) · [EN](README.md) · [PT](README.pt.md)
+
+Compara texto fiable de origen y Markdown convertido. Detecta posibles marcadores de página, palabras, fragmentos, cifras, símbolos y filas de texto ausentes. Usa marcas `<!-- page: 1 -->` en líneas separadas; saltos form-feed en origen también se aceptan. Sin marcas en salida multipágina, busca globalmente, no prueba cobertura por página. Máximo 200 páginas, 500.000 caracteres por entrada, 2 MB por archivo UTF-8 TXT/MD. Informe JSON incluye fragmentos y requiere confirmación.
+
+No importa PDF, no hace OCR ni comprueba visualmente tablas. Extrae texto local primero (por ejemplo, si ya tienes Poppler: `pdftotext input.pdf source.txt`). Cobertura de palabras no implica precisión semántica; formatos numéricos y cambios de distribución generan falsos positivos. Solo compara tablas delimitadas por |; no certifica celdas ni estructura. Revisa original. Hasta 80 ejemplos/categoría/página y primeros 500 fragmentos elegibles. Sin telemetría ni almacenamiento automático; originales sin cambios. MIT, pruebas `node tests/test.cjs`. Inspirado por reportes históricos cerrados [#4311](https://github.com/opendatalab/MinerU/issues/4311) y [#4056](https://github.com/opendatalab/MinerU/issues/4056), sin afirmar defectos vigentes.
