@@ -15,3 +15,10 @@ Word recall is based on a multiset of Unicode letter/number tokens, not meaning 
 This tool was motivated by historical community reports [MinerU #4311](https://github.com/opendatalab/MinerU/issues/4311) (multi-page table continuation) and [#4056](https://github.com/opendatalab/MinerU/issues/4056) (special symbols/layout). Both closed; no claim of a current MinerU defect or affiliation.
 
 Local-first: no network APIs, storage or analytics; CSP denies connections. Original files unchanged, reports may include sensitive text; review before sharing. Browser/OS may retain input history/downloads. MIT covers app code. Run `node tests/test.cjs`. Synthetic examples only.
+
+## Native macOS helper (v0.1.1)
+With Swift and Apple PDFKit available:
+```sh
+swift cli/pdf-to-page-text.swift input.pdf new-source.txt
+```
+Reads the PDF text layer only, preserves all physical page labels (including empty), writes a new UTF-8 TXT without overwriting, and lists pages with no extractable text on stderr. Does not OCR or recover scanned text, does not validate reading order. 100 MB PDF / 200 pages / 500,000 UTF-16 units of extracted text limits. Tested on macOS with a generated 3-page PDF (blank page 2), SHA-256 unchanged and overwrite refusal. Run `sh tests/test-pdf.sh`. Not tested on Windows/Linux; use separately installed Poppler there.
